@@ -4,7 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.abhinesh.caching_proxy.proxy.HttpProxy;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
@@ -40,4 +42,8 @@ public class HttpProxyController {
         servletRes.getOutputStream().write(res.body());
     }
 
+    @PostMapping("/clear")
+    public void clear(){
+        httpProxy.clear();
+    }
 }
