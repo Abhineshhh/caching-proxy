@@ -1,0 +1,6 @@
+services:
+  redis:
+    image: 'redis:7.4.1'
+    container_name: 'caching-proxy-redis'
+    ports:
+      - ${REDIS_PORT}:6379
