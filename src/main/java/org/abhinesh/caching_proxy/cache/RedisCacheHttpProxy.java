@@ -1,15 +1,15 @@
 package org.abhinesh.caching_proxy.cache;
 
+import java.io.IOException;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+
 import org.abhinesh.caching_proxy.proxy.HttpProxy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
-
-import java.io.IOException;
-import java.net.http.HttpResponse;
-import java.time.Duration;
 
 public class RedisCacheHttpProxy implements HttpProxy {
 
@@ -49,5 +49,12 @@ public class RedisCacheHttpProxy implements HttpProxy {
 
     private void putIntoCache(String url, HttpResponse<byte []> response){
         cache.opsForValue().set(url,new MaterialHttpResponse<>(response), Duration.ofSeconds(cacheDurationSeconds));
+    }
+
+    @Override
+    public void clear() {
+        LOGGER.info("Clearing Redis cache");
+        cache.getConnectionFactory().getConnection().serverCommands().flushDb();
+        LOGGER.info("Redis cache cleared successfully");
     }
 }
